@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #000000;
+  --bg-card: #0f0f0f;
+  --bg-subtle: #111111;
+  --border: rgba(255,255,255,0.08);
+  --text: #ffffff;
+  --text-muted: rgba(255,255,255,0.45);
+  --text-faint: rgba(255,255,255,0.2);
+  --accent: #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+/* Selection */
+::selection { background: rgba(255,255,255,0.15); color: #fff; }
+
+/* Button base */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #fff; color: #000; font-weight: 700; font-size: 14px;
+  padding: 14px 28px; border-radius: 100px; border: none; cursor: pointer;
+  text-decoration: none; letter-spacing: 0.02em; white-space: nowrap;
+  font-family: inherit; transition: all 0.2s;
+}
+.btn-primary:hover { background: #e5e5e5; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: transparent; color: #fff; font-weight: 700; font-size: 14px;
+  padding: 13px 27px; border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.25); cursor: pointer;
+  text-decoration: none; letter-spacing: 0.02em; white-space: nowrap;
+  font-family: inherit; transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.05); }
+
+/* Label */
+.label-sm {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+
+/* Badge */
+.badge {
+  display: inline-block; font-size: 10px; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px;
+}
+.badge-white { background: #fff; color: #000; }
+.badge-red { background: #ef4444; color: #fff; }
+.badge-purple { background: #7c3aed; color: #fff; }
+.badge-green { background: #22c55e; color: #fff; }
+
+/* Field */
+.field {
+  width: 100%; background: rgba(255,255,255,0.06); border: 1.5px solid var(--border);
+  color: #fff; padding: 14px 18px; border-radius: 12px;
+  font-size: 14px; outline: none; font-family: inherit; transition: all 0.2s;
+}
+.field:focus { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); }
+.field::placeholder { color: var(--text-muted); }
+
+/* Card */
+.card-dark {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+/* Size btn */
+.size-btn {
+  border: 1.5px solid rgba(255,255,255,0.15); border-radius: 10px;
+  background: transparent; color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500;
+  cursor: pointer; padding: 10px 6px; font-family: inherit;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.size-btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.6); color: #fff; }
+.size-btn.active { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+.size-btn:disabled { opacity: 0.2; cursor: not-allowed; }
