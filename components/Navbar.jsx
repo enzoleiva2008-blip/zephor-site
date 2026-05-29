@@ -7,13 +7,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useCart } from '@/context/CartContext'
 
 const links = [
-  { label: 'Home', href: '/' },
-  { label: 'Masculino', href: '/categoria/masculino' },
-  { label: 'Feminino', href: '/categoria/feminino' },
   { label: 'Tênis', href: '/categoria/tenis' },
-  { label: 'Lançamentos', href: '/lancamentos' },
-  { label: 'Coleções', href: '/colecoes' },
-  { label: 'Contato', href: '/contato' },
+  { label: 'Camisetas', href: '/categoria/camisetas' },
+  { label: 'Moletom', href: '/categoria/moletons' },
+  { label: 'Lançamentos', href: '/#lancamentos' },
 ]
 
 export default function Navbar() {
